@@ -1,0 +1,17 @@
+name: Upload Qwen model asset
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download from HuggingFace
+        run: curl -L -o qwen-model_q4.onnx "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/main/onnx/model_q4.onnx"
+      - name: Show size
+        run: ls -lh qwen-model_q4.onnx
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload bm-models-v1 qwen-model_q4.onnx --repo tsdmeijer-lab/nexus-binary-cache --clobber
